@@ -1,0 +1,69 @@
+{
+  "baselines": {
+    "Dummy": {
+      "accuracy": 0.5081408557364635,
+      "precision": 0.1638591117917305,
+      "recall": 0.5083135391923991,
+      "f1_score": 0.2478286045165026,
+      "roc_auc": 0.5082108236502535,
+      "pr_auc": 0.16167120678554198,
+      "specificity": 0.5081081081081081,
+      "defective_class_recall": 0.5083135391923991,
+      "confusion_matrix": {
+        "tn": 1128,
+        "fp": 1092,
+        "fn": 207,
+        "tp": 214
+      }
+    },
+    "Logistic Regression": {
+      "accuracy": 0.7599394168875426,
+      "precision": 0.3328100470957614,
+      "recall": 0.503562945368171,
+      "f1_score": 0.4007561436672968,
+      "roc_auc": 0.72989771243928,
+      "pr_auc": 0.3478730465288041,
+      "specificity": 0.8085585585585585,
+      "defective_class_recall": 0.503562945368171,
+      "confusion_matrix": {
+        "tn": 1795,
+        "fp": 425,
+        "fn": 209,
+        "tp": 212
+      }
+    },
+    "Random Forest": {
+      "accuracy": 0.7466868610374858,
+      "precision": 0.31492537313432833,
+      "recall": 0.501187648456057,
+      "f1_score": 0.386801099908341,
+      "roc_auc": 0.7332686011427103,
+      "pr_auc": 0.34384753625348696,
+      "specificity": 0.7932432432432432,
+      "defective_class_recall": 0.501187648456057,
+      "confusion_matrix": {
+        "tn": 1761,
+        "fp": 459,
+        "fn": 210,
+        "tp": 211
+      }
+    },
+    "XGBoost": {
+      "accuracy": 0.7856872396819387,
+      "precision": 0.3356009070294785,
+      "recall": 0.3515439429928741,
+      "f1_score": 0.3433874709976798,
+      "roc_auc": 0.717241766707325,
+      "pr_auc": 0.3334610735229464,
+      "specificity": 0.868018018018018,
+      "defective_class_recall": 0.3515439429928741,
+      "confusion_matrix": {
+        "tn": 1927,
+        "fp": 293,
+        "fn": 273,
+        "tp": 148
+      }
+    }
+  },
+  "best_model": "XGBoost"
+}

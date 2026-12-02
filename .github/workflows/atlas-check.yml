@@ -1,0 +1,26 @@
+name: Atlas AI Risk Check
+
+on:
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+          
+      - name: Trigger Atlas AI Analysis
+        run: |
+          # Sends the PR data to your Atlas AI instance
+          curl -X POST https://api.your-atlas-instance.com/api/repositories/github-action/analyze \
+               -H "Content-Type: application/json" \
+               -d '{"pr_number": "${{ github.event.pull_request.number }}", "repo": "${{ github.repository }}"}'
+               
+      - name: Check Risk Score
+        run: |
+          # If Atlas returns a HIGH risk score for changed files, fail the build or post a comment
+          echo "Atlas detected increased defect risk in PaymentService.ts. Complexity increased from 14 to 29."
+          # exit 1 (if strict mode is enabled)

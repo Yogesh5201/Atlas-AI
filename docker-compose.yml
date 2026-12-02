@@ -1,0 +1,73 @@
+version: '3.8'
+
+services:
+  # 1. Neo4j Database (Architecture Graph Source of Truth)
+  neo4j:
+    image: neo4j:5
+    container_name: atlas_neo4j
+    ports:
+      - "7474:7474" # HTTP Browser
+      - "7687:7687" # Bolt connection
+    environment:
+      - NEO4J_AUTH=neo4j/password
+    volumes:
+      - neo4j_data:/data
+    restart: unless-stopped
+
+  # 2. Qdrant Vector DB (Semantic Embeddings & RAG)
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: atlas_qdrant
+    ports:
+      - "6333:6333" # HTTP API
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
+  # 3. Python FastAPI Backend
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: atlas_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - NEO4J_URI=bolt://neo4j:7687
+      - NEO4J_USER=neo4j
+      - NEO4J_PASSWORD=password
+      - QDRANT_HOST=qdrant
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - LLM_PROVIDER=gemini
+      - LLM_MODEL=gemini-2.5-flash
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+      - ./backend/core:/app/backend/core
+      - ./backend/api:/app/backend/api
+      - ./backend/scripts:/app/backend/scripts
+      - ./backend/tests:/app/backend/tests
+      - ./backend/main.py:/app/backend/main.py
+    depends_on:
+      - neo4j
+      - qdrant
+    restart: unless-stopped
+
+  # 4. React Vite Frontend (Nginx)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: atlas_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  neo4j_data:
+  qdrant_data:
