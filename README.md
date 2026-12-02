@@ -199,8 +199,4 @@ Atlas Ai/
 
 ## Team
 
-Developed for **Artificial Intelligence and Machine Learning (24CSE0316)** — Chitkara University, Punjab:
-- **Yogesh Kumar** (2410991863)
-- **Yajat Dhiman** (2410991853)
-- **Namit Taneja** (2410991714)
-- **Vaibhav** (2410991750)
+Developed by **Yogesh Kumar**
