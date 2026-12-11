@@ -200,3 +200,9 @@ Atlas Ai/
 ## Team
 
 Developed by **Yogesh Kumar**
+
+---
+
+## License
+
+Licensed under the **Apache License 2.0** — Copyright 2026 Yogesh Kumar. See [LICENSE](LICENSE). Historical benchmark metrics originate from the public NASA PROMISE JM1 dataset as documented in [DATASET.md](DATASET.md).
